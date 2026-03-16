@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ерітіндідегі заттардың молярлық концентрациясы</title>
+  <style>
+    :root {
+      --ink:#1f3352; --muted:#61728f; --line:#d8e3f3; --card:#fff; --soft:#f8fbff;
+      --brand:#2563eb; --brand2:#7c3aed; --good:#16a34a; --bad:#dc2626;
+      --shadow:0 14px 32px rgba(24,42,74,.10); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(180deg,#edf4ff 0%,#f9fbff 100%)}
+    .wrap{width:min(1200px,94%);margin:0 auto;padding:20px 0 40px}
+    .hero{background:linear-gradient(135deg,#dbeafe,#f3e8ff);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
+    h1,h2,h3,p{margin-top:0} .sub{color:var(--muted)}
+    .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .nav button,.btn{border:none;cursor:pointer;font-weight:700;border-radius:14px;padding:12px 16px;background:#173a76;color:#fff;box-shadow:var(--shadow)}
+    .nav button.active{background:linear-gradient(90deg,var(--brand),var(--brand2))}
+    .page{display:none} .page.active{display:block}
+    .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .carousel-stage{background:#0f172a;border-radius:18px;padding:12px;min-height:340px}
+    .carousel-stage img{width:100%;display:block;border-radius:10px;background:#fff}
+    .controls{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0}
+    .controls button{border:none;padding:10px 14px;border-radius:12px;background:#1d4ed8;color:#fff;cursor:pointer;font-weight:700}
+    .thumb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;max-height:320px;overflow:auto}
+    .thumb{width:100%;border:2px solid #d6e2f5;border-radius:12px;cursor:pointer;background:#fff;display:block}
+    .thumb.active{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+    .info-item,.test-q,.match-box{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eaf1ff;color:#274783;font-size:13px;font-weight:700;margin:4px 6px 4px 0}
+    .drag-bank,.drop-list{display:grid;gap:10px}
+    .drag-item{padding:11px 12px;background:#e9efff;border:1px solid #bdd0f0;border-radius:14px;cursor:grab}
+    .drop-zone{min-height:56px;border:2px dashed #9fb6da;border-radius:16px;padding:10px;background:#fff;margin-top:10px}
+    .option{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:14px;margin:9px 0;background:#fff;cursor:pointer}
+    .summary{margin-top:14px;background:#f8fbff;border:1px solid var(--line);border-radius:18px;padding:16px}
+    .progress{width:100%;height:12px;background:#e8eef9;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}
+    .bar{width:0%;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:.25s ease}
+    .tag-ok{color:var(--good);font-weight:700} .tag-bad{color:var(--bad);font-weight:700}
+    @media(max-width:950px){ .grid-2{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Ерітіндідегі заттардың молярлық концентрациясы</h1>
+      <p class="sub">Интерактивті HTML сайт: презентация фото карусель, қосымша теориялық ақпарат, drag & drop сәйкестендіру және күрделі 10 тест.</p>
+      <div class="nav">
+        <button class="tab-btn active" onclick="showPage('page1', this)">1-бет: Теория және презентация</button>
+        <button class="tab-btn" onclick="showPage('page2', this)">2-бет: Сәйкестендіру</button>
+        <button class="tab-btn" onclick="showPage('page3', this)">3-бет: Күрделі тест</button>
+      </div>
+    </section>
+
+    <section id="page1" class="page active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Презентация фото карусель</h2>
+          <p class="sub">Сен жіберген «Ерітіндідегі заттардың мольдік концентрациясы» презентациясының слайдтары сурет түрінде ашылады.</p>
+          <div class="carousel-stage">
+            <img id="mainSlide" src="slides/slide-1.png" alt="Слайд">
+          </div>
+          <div class="controls">
+            <button onclick="prevSlide()">← Алдыңғы</button>
+            <strong id="slideTitle" style="color:#173a76;">Слайд 1 / 12</strong>
+            <button onclick="nextSlide()">Келесі →</button>
+          </div>
+          <div class="thumb-grid">
+            <img src="slides/slide-01.png" class="thumb" onclick="showSlide(0)" alt="Слайд 1">
+<img src="slides/slide-02.png" class="thumb" onclick="showSlide(1)" alt="Слайд 2">
+<img src="slides/slide-03.png" class="thumb" onclick="showSlide(2)" alt="Слайд 3">
+<img src="slides/slide-04.png" class="thumb" onclick="showSlide(3)" alt="Слайд 4">
+<img src="slides/slide-05.png" class="thumb" onclick="showSlide(4)" alt="Слайд 5">
+<img src="slides/slide-06.png" class="thumb" onclick="showSlide(5)" alt="Слайд 6">
+<img src="slides/slide-07.png" class="thumb" onclick="showSlide(6)" alt="Слайд 7">
+<img src="slides/slide-08.png" class="thumb" onclick="showSlide(7)" alt="Слайд 8">
+<img src="slides/slide-09.png" class="thumb" onclick="showSlide(8)" alt="Слайд 9">
+<img src="slides/slide-10.png" class="thumb" onclick="showSlide(9)" alt="Слайд 10">
+<img src="slides/slide-11.png" class="thumb" onclick="showSlide(10)" alt="Слайд 11">
+<img src="slides/slide-12.png" class="thumb" onclick="showSlide(11)" alt="Слайд 12">
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Қосымша теориялық ақпарат</h2>
+          <div class="info-item">
+            <h3>Молярлық концентрация деген не?</h3>
+            <p>Молярлық концентрация — 1 литр ерітіндіде еріген заттың зат мөлшерін көрсететін шама. Ол <strong>моль/л</strong> немесе <strong>M</strong> бірлігімен өрнектеледі.</p>
+            <span class="pill">C = n / V</span>
+          </div>
+          <div class="info-item">
+            <h3>Негізгі формулалар</h3>
+            <span class="pill">C = n / V</span>
+            <span class="pill">n = C × V</span>
+            <span class="pill">n = m / M</span>
+            <p>Мұнда <strong>C</strong> — молярлық концентрация, <strong>n</strong> — зат мөлшері, <strong>V</strong> — ерітінді көлемі, <strong>M</strong> — молярлық масса.</p>
+          </div>
+          <div class="info-item">
+            <h3>Неліктен маңызды?</h3>
+            <p>Молярлық концентрация химиялық реакцияларда заттардың нақты мөлшерін есептеуге көмектеседі. Ол стехиометриялық есептерде өте маңызды.</p>
+          </div>
+          <div class="info-item">
+            <h3>Өлшем бірліктерін ескер</h3>
+            <p>Көлемді есептегенде миллилитрді литрге айналдыру қажет: <strong>1000 мл = 1 л</strong>. Бұл жерде оқушылар жиі қате жібереді.</p>
+          </div>
+          <div class="info-item">
+            <h3>Ерекше ереже</h3>
+            <p>Егер ерітіндінің көлемі берілсе, алдымен оны литрге келтіріп, содан кейін концентрация формуласын қолдану керек. Егер масса берілсе, молярлық масса арқылы моль санын табамыз.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page2" class="page">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Карточкалар</h2>
+          <p class="sub">Анықтамаларды және формулаларды тиісті ұяшықтарға апарыңыз.</p>
+          <div class="drag-bank" id="dragBank"></div>
+        </div>
+        <div class="card">
+          <h2>Сәйкестендіру ұяшықтары</h2>
+          <div class="drop-list" id="dropAreas"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn" onclick="checkMatch()">Тексеру</button>
+            <button class="btn" style="background:#475569" onclick="resetMatch()">Қайта бастау</button>
+          </div>
+          <div class="summary" id="matchSummary">Барлық ұғымдарды дұрыс сәйкестендіріңіз.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page3" class="page">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;">
+          <div>
+            <h2>Күрделі деңгейдегі тест</h2>
+            <p class="sub">10 сұрақ. Прогресс автоматты түрде көрсетіледі.</p>
+          </div>
+          <div>
+            <button class="btn" onclick="gradeTest()">Нәтижені шығару</button>
+            <button class="btn" style="background:#475569" onclick="renderTest()">Қайта бастау</button>
+          </div>
+        </div>
+        <div class="progress"><div class="bar" id="testBar"></div></div>
+        <div id="testContainer"></div>
+        <div class="summary" id="testSummary">Жауаптарды таңдаңыз.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    const slides = [
+      'slides/slide-01.png',
+      'slides/slide-02.png',
+      'slides/slide-03.png',
+      'slides/slide-04.png',
+      'slides/slide-05.png',
+      'slides/slide-06.png',
+      'slides/slide-07.png',
+      'slides/slide-08.png',
+      'slides/slide-09.png',
+      'slides/slide-10.png',
+      'slides/slide-11.png',
+      'slides/slide-12.png'
+    ];
+    let currentSlide = 0;
+    function showSlide(index) {
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+      currentSlide = index;
+      document.getElementById('mainSlide').src = slides[index];
+      document.getElementById('slideTitle').textContent = `Слайд ${index + 1} / ${slides.length}`;
+      document.querySelectorAll('.thumb').forEach((img, i) => img.classList.toggle('active', i === index));
+    }
+    function prevSlide() { showSlide(currentSlide - 1); }
+    function nextSlide() { showSlide(currentSlide + 1); }
+
+    const matchPairs = [
+      ['Молярлық концентрация', '1 литр ерітіндідегі еріген заттың зат мөлшері'],
+      ['C = n / V', 'Концентрацияны есептеу формуласы'],
+      ['n = m / M', 'Зат мөлшерін масса арқылы табу формуласы'],
+      ['500 мл', '0.5 л-ге тең көлем'],
+      ['1 M ерітінді', '1 литр ерітіндіде 1 моль зат бар']
+    ];
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function renderMatch() {
+      const bank = document.getElementById('dragBank');
+      const areas = document.getElementById('dropAreas');
+      bank.innerHTML = '';
+      areas.innerHTML = '';
+
+      shuffle(matchPairs.map(p => p[1])).forEach((text, i) => {
+        const item = document.createElement('div');
+        item.className = 'drag-item';
+        item.draggable = true;
+        item.id = 'dragItem' + i;
+        item.dataset.value = text;
+        item.textContent = text;
+        item.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', item.dataset.value));
+        bank.appendChild(item);
+      });
+
+      matchPairs.forEach((pair, i) => {
+        const box = document.createElement('div');
+        box.className = 'match-box';
+        box.innerHTML = `<strong>${i+1}. ${pair[0]}</strong><div class="drop-zone" data-answer="${pair[1]}">Осында апарыңыз</div>`;
+        areas.appendChild(box);
+      });
+
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.addEventListener('dragover', e => e.preventDefault());
+        zone.addEventListener('drop', e => {
+          e.preventDefault();
+          const value = e.dataTransfer.getData('text/plain');
+          zone.textContent = value;
+          zone.dataset.chosen = value;
+        });
+      });
+      document.getElementById('matchSummary').textContent = 'Барлық ұғымдарды дұрыс сәйкестендіріңіз.';
+    }
+
+    function checkMatch() {
+      let score = 0;
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        if (zone.dataset.chosen === zone.dataset.answer) {
+          score++;
+          zone.style.borderColor = '#16a34a';
+          zone.style.background = '#dcfce7';
+        } else {
+          zone.style.borderColor = '#dc2626';
+          zone.style.background = '#fee2e2';
+        }
+      });
+      document.getElementById('matchSummary').innerHTML = `<strong>Нәтиже:</strong> ${score} / ${matchPairs.length}`;
+    }
+
+    function resetMatch() {
+      renderMatch();
+    }
+
+    const testQuestions = [
+      {
+        q:'500 мл ерітіндіде 0.25 моль KCl бар. Ерітіндінің молярлық концентрациясы қандай?',
+        options:['0.25 M','0.50 M','0.75 M','1.00 M'],
+        correct:1, explain:'500 мл = 0.5 л. C = n/V = 0.25/0.5 = 0.50 M'
+      },
+      {
+        q:'0.20 M NaOH ерітіндісінің 0.30 л көлемінде қанша моль NaOH бар?',
+        options:['0.02 моль','0.04 моль','0.06 моль','0.08 моль'],
+        correct:2, explain:'n = C × V = 0.20 × 0.30 = 0.06 моль'
+      },
+      {
+        q:'1.5 л ерітіндіде 3 моль еріген зат болса, оның молярлық концентрациясы:',
+        options:['0.5 M','1.0 M','2.0 M','4.5 M'],
+        correct:2, explain:'C = 3 / 1.5 = 2.0 M'
+      },
+      {
+        q:'0.10 M ерітіндінің 200 мл көлемінде еріген зат мөлшері қанша?',
+        options:['0.01 моль','0.02 моль','0.03 моль','0.20 моль'],
+        correct:1, explain:'200 мл = 0.2 л; n = 0.10 × 0.2 = 0.02 моль'
+      },
+      {
+        q:'5.2 г NaCl 1 л ерітіндіде ерітілген. M(NaCl)=58.44 г/моль. Молярлық концентрация жуықтап қанша?',
+        options:['0.05 M','0.09 M','0.20 M','0.89 M'],
+        correct:1, explain:'n = 5.2 / 58.44 ≈ 0.089 моль; C ≈ 0.09 M'
+      },
+      {
+        q:'0.50 л 0.15 M NaOH ерітіндісін дайындау үшін неше моль NaOH қажет?',
+        options:['0.015 моль','0.050 моль','0.075 моль','0.150 моль'],
+        correct:2, explain:'n = C × V = 0.15 × 0.50 = 0.075 моль'
+      },
+      {
+        q:'250 мл ерітіндіде 0.125 моль зат бар. Концентрациясы:',
+        options:['0.25 M','0.50 M','1.00 M','2.00 M'],
+        correct:1, explain:'250 мл = 0.25 л; C = 0.125 / 0.25 = 0.50 M'
+      },
+      {
+        q:'Молярлық концентрацияны есептегенде ең жиі жіберілетін қате қайсы?',
+        options:['Молярлық массаны қолдану','Көлемді литрге ауыстырмау','Моль санын табу','Есепті дөңгелектеу'],
+        correct:1, explain:'Көлем әрқашан литрмен алынуы керек.'
+      },
+      {
+        q:'29.8 г KCl 100 мл ерітіндіде ерітілді. M(KCl)=74.5 г/моль. Моль саны шамамен неге тең?',
+        options:['0.10 моль','0.20 моль','0.40 моль','0.80 моль'],
+        correct:2, explain:'n = 29.8 / 74.5 = 0.40 моль'
+      },
+      {
+        q:'Алдыңғы есептегі ерітіндінің молярлық концентрациясы қанша?',
+        options:['0.4 M','1.0 M','2.0 M','4.0 M'],
+        correct:3, explain:'100 мл = 0.1 л; C = 0.40 / 0.1 = 4.0 M'
+      }
+    ];
+
+    function renderTest() {
+      const c = document.getElementById('testContainer');
+      c.innerHTML = '';
+      testQuestions.forEach((q, i) => {
+        const box = document.createElement('div');
+        box.className = 'test-q';
+        box.innerHTML = `
+          <h3>${i+1}. ${q.q}</h3>
+          ${q.options.map((opt, idx) => `
+            <label class="option">
+              <input type="radio" name="tq${i}" value="${idx}" onchange="updateTestBar()">
+              ${opt}
+            </label>
+          `).join('')}
+          <div id="texp${i}" class="sub" style="display:none;margin-top:10px;"></div>
+        `;
+        c.appendChild(box);
+      });
+      document.getElementById('testSummary').textContent = 'Жауаптарды таңдаңыз.';
+      updateTestBar();
+    }
+
+    function updateTestBar() {
+      const answered = testQuestions.filter((_, i) => document.querySelector(`input[name="tq${i}"]:checked`)).length;
+      document.getElementById('testBar').style.width = Math.round(answered / testQuestions.length * 100) + '%';
+    }
+
+    function gradeTest() {
+      let score = 0;
+      testQuestions.forEach((q, i) => {
+        const chosen = document.querySelector(`input[name="tq${i}"]:checked`);
+        const exp = document.getElementById('texp' + i);
+        exp.style.display = 'block';
+        if (chosen && Number(chosen.value) === q.correct) {
+          score++;
+          exp.innerHTML = `<span class="tag-ok">✅ Дұрыс.</span> ${q.explain}`;
+        } else {
+          exp.innerHTML = `<span class="tag-bad">❌ Қате.</span> Дұрыс жауап: <strong>${q.options[q.correct]}</strong>. ${q.explain}`;
+        }
+      });
+      let level = 'Қайталау керек';
+      if (score >= 9) level = 'Өте жоғары деңгей';
+      else if (score >= 7) level = 'Жақсы деңгей';
+      else if (score >= 5) level = 'Орташа деңгей';
+      document.getElementById('testSummary').innerHTML = `<strong>Нәтиже:</strong> ${score} / ${testQuestions.length}<br><strong>Бағалау:</strong> ${level}`;
+      updateTestBar();
+    }
+
+    showSlide(0);
+    renderMatch();
+    renderTest();
+  </script>
+</body>
+</html>
